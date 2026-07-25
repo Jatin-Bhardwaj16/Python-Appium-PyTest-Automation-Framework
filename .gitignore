@@ -1,5 +1,6 @@
 # Virtual Environment
 venv/
+.venv/
 
 # Python
 __pycache__/
@@ -7,9 +8,6 @@ __pycache__/
 
 # Pytest
 .pytest_cache/
-
-# Temporary files
-rough_drafts/
 
 # macOS
 .DS_Store
