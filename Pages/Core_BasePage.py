@@ -195,6 +195,20 @@ class CoreBasePage:
         element = self.find_present_element(locator)
         value = element.get_attribute("value") or element.get_attribute("text")
         return value.strip() if value else ""
+    
+    def enter_text_slowly(self, locator, text, delay=0.7):
+        self.logger.info(f"Entering text slowly: {text}")
+
+        textbox = self.find_clickable_element(locator)
+        textbox.click()
+        textbox.clear()
+
+        for char in text:
+            textbox.send_keys(char)
+            self.logger.info(f"Entered character: {char}")
+            self.sleep(delay)
+
+        self.sleep(2)
 
     # Click Actions
     # Methods for interacting with clickable elements.
@@ -226,6 +240,21 @@ class CoreBasePage:
 
     def wait_for_element_present(self, locator):
         return self.find_present_element(locator)
+
+    def wait_for_element_absent(self, locator):
+        self.logger.info(f"Waiting for element to be absent: {locator}")
+
+        def _element_absent(driver):
+            return len(driver.find_elements(*locator)) == 0
+
+        try:
+            return self.wait.until(_element_absent)
+        except TimeoutException:
+            self.logger.warning(
+                f"Element still present after "
+                f"timeout: {locator}"
+            )
+            return False
 
     def wait_for_element_visible(self, locator):
         return self.find_visible_element(locator)
@@ -331,20 +360,6 @@ class CoreBasePage:
                 f"timeout: {locator}")
             return False
         
-    def wait_for_element_absent(self, locator):
-        self.logger.info(f"Waiting for element to be absent: {locator}")
-
-        def _element_absent(driver):
-            return len(driver.find_elements(*locator)) == 0
-
-        try:
-            return self.wait.until(_element_absent)
-        except TimeoutException:
-            self.logger.warning(
-                f"Element still present after "
-                f"timeout: {locator}"
-            )
-            return False
 
     # Scrolling Helpers
     # Methods for bringing elements into the viewport.

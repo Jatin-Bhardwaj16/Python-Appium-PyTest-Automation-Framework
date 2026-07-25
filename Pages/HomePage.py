@@ -264,78 +264,9 @@ class HomePage(AndroidBasePage):
 
         return menu_names
     
-    def navigate_to_preference(self):
 
-        self.click(HomePageLocators.PREFERENCE_LOCATOR)
-        self.click(HomePageLocators.PREFERENCE_DEPENDENCIES_LOCATOR)
-        self.click(HomePageLocators.PREFERENCE_WIFI_CHECKBOX_LOCATOR)
-        self.click(HomePageLocators.PREFERENCE_WIFI_SETTINGS_LOCATOR)
-
-        self.clear_and_enter_text(HomePageLocators.PREFERENCE_WIFI_EDIT_LOCATOR, "TestWifi")
-
-        wifi_name = self.get_text(HomePageLocators.PREFERENCE_WIFI_EDIT_LOCATOR)
-
-        self.click(HomePageLocators.PREFERENCE_OK_BUTTON_LOCATOR)
-
-        return wifi_name
-    
-    def navigate_to_expandable_lists(self):
-
-        self.click(HomePageLocators.VIEWS_LOCATOR)
-        self.click(HomePageLocators.EXPANDABLE_LISTS_LOCATOR)
-        self.click(HomePageLocators.CUSTOM_ADAPTER_LOCATOR)
-
-        self.click(HomePageLocators.PEOPLE_NAMES_LOCATOR)
-
-        self.long_press(HomePageLocators.ARNOLD_NAME_LOCATOR)
-
-        is_sample_menu_visible = self.is_element_visible(HomePageLocators.SAMPLE_MENU_LOCATOR)
         
-        if is_sample_menu_visible:
-            self.logger.info("Sample menu is visible after long press on Arnold, clicking on Sample action")
 
-            self.click(HomePageLocators.SAMPLE_ACTION_LOCATOR)
-
-            return True
-
-        else:
-            self.logger.warning("Sample menu is NOT visible after long press on Arnold")
-
-            return False
-        
-    def navigate_to_date_widgets(self):
-
-        self.click(HomePageLocators.VIEWS_LOCATOR)
-        self.click(HomePageLocators.DATE_WIDGETS_LOCATOR)
-        self.click(HomePageLocators.INLINE_LOCATOR)
-
-        screen_size = self.driver.get_window_size()
-
-        center_y = int(screen_size["height"] * 0.37)
-        start_x = int(screen_size["width"] * 0.31)
-        end_x = int(screen_size["width"] * 0.69)
-
-        self.swipe_by_coordinates(
-            start_x,
-            center_y,
-            end_x,
-            center_y
-        )
-
-        return True
-    
-    def navigate_to_drag_and_drop(self):
-
-        self.click(HomePageLocators.VIEWS_LOCATOR)
-        self.click(HomePageLocators.DRAG_AND_DROP_LOCATOR)
-
-        self.drag_and_drop(HomePageLocators.DRAG_DOT_1_LOCATOR, HomePageLocators.DRAG_DOT_2_LOCATOR)
-
-        result_text = self.get_text(HomePageLocators.DRAG_RESULT_TEXT_LOCATOR)
-
-        self.logger.info(f"Drag and drop result text: {result_text}")
-
-        return result_text
 
 
 

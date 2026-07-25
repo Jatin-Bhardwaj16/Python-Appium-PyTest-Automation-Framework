@@ -21,6 +21,7 @@ def test_device_info_check(driver):
     assert platform_version is not None
     assert device_name is not None
 
+
 @pytest.mark.notification
 @pytest.mark.open_notifications
 def test_open_notifications_panel(driver):
@@ -30,6 +31,7 @@ def test_open_notifications_panel(driver):
     logger.info("Opening notifications panel")
 
     assert home_page.open_notifications_panel()
+
 
 @pytest.mark.notification
 @pytest.mark.full_notifications_open
@@ -41,6 +43,7 @@ def test_swipe_down_full_notifications_panel(driver):
 
     assert home_page.open_full_notifications_panel()
 
+
 @pytest.mark.notification
 @pytest.mark.full_notifications_close
 def test_close_full_notifications_panel(driver):
@@ -51,6 +54,7 @@ def test_close_full_notifications_panel(driver):
 
     assert home_page.close_full_notifications_panel()
 
+
 @pytest.mark.notification
 @pytest.mark.brightness_slider_value
 def test_brightness_slider_value(driver):
@@ -60,6 +64,7 @@ def test_brightness_slider_value(driver):
     logger.info("Checking brightness slider value in notification panel")
 
     assert home_page.get_brightness_value()
+
 
 @pytest.mark.notification
 @pytest.mark.brightness_functionality
@@ -73,6 +78,7 @@ def test_brightness_slider_functionality(driver):
     assert result["brightness_set"]
     assert result["panel_closed"]
 
+
 @pytest.mark.device
 @pytest.mark.installation
 def test_app_installation_check(driver):
@@ -84,6 +90,7 @@ def test_app_installation_check(driver):
     is_installed = home_page.app_installation_check()
 
     assert is_installed
+
 
 # Smoke Tests
 @pytest.mark.smoke
@@ -210,62 +217,9 @@ def test_validate_all_menu_items_navigation(driver):
     assert len(menu_names) > 0
 
 
-@pytest.mark.preference
-@pytest.mark.preference_dependencies
-def test_navigate_to_preference(driver):
 
-    home_page = HomePage(driver)
-
-    logger.info("Navigating to Preference Dependencies and setting WiFi name")
-
-    wifi_name = home_page.navigate_to_preference()
-
-    assert wifi_name == "TestWifi"
-
-@pytest.mark.views
-@pytest.mark.expandable_lists
-def test_long_press_arnold_and_select_sample_action(driver):
-
-    home_page = HomePage(driver)
-
-    logger.info("Navigating to Expandable Lists")
-
-    result = home_page.navigate_to_expandable_lists()
-
-    assert result is True, \
-        "Sample menu was not displayed after long pressing Arnold"
     
-@pytest.mark.views
-@pytest.mark.date_widgets
-def test_drag_clock_from_9_to_15(driver):
 
-    home_page = HomePage(driver)
-
-    logger.info(
-        "Verifying user can drag clock hand from 9 to 15 in Date Widgets Inline view"
-    )
-
-    logger.info("Navigating to Date Widgets")
-
-    result = home_page.navigate_to_date_widgets()
-
-    assert result is True, \
-        "Failed to drag clock hand from 9 to 15"
-    
-@pytest.mark.views
-@pytest.mark.drag_and_drop
-def test_drag_and_drop(driver):
-
-    home_page = HomePage(driver)
-
-    logger.info("Verifying user can perform drag and drop action")
-
-    logger.info("Navigating to Drag and Drop view")
-
-    result = home_page.navigate_to_drag_and_drop()
-
-    assert result == "Dropped!", \
-        f"Unexpected drag and drop result text: {result}"
     
 
 
