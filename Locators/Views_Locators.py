@@ -6,6 +6,7 @@ class ViewsLocators:
 
     VIEWS_LIST_LOCATOR = (AppiumBy.ID, "android:id/list")
     VIEWS_LIST_ITEMS_LOCATOR = (AppiumBy.XPATH, "//android.widget.ListView[@resource-id='android:id/list']/android.widget.TextView")
+    SCROLLABLE_CONTAINER_LOCATOR = (AppiumBy.XPATH, "//android.widget.ListView[@resource-id='android:id/list' and @scrollable='true']")
 
     ANIMATION_LOCATOR = (AppiumBy.XPATH, "//android.widget.TextView[@content-desc='Animation']")
 
@@ -52,6 +53,23 @@ class ViewsLocators:
     MULTIPLE_ITEMS_COUNTRY_TEXTBOX_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/edit")
     MULTIPLE_ITEMS_FOCUS_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Give me Focus")
 
+    BUTTONS_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Buttons")
+
+    NORMAL_BUTTON_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Normal")
+    SMALL_BUTTON_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Small")
+    TOGGLE_BUTTON_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Toggle")
+
+    CHRONOMETER_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Chronometer")
+
+    CHRONOMETER_TITLE_LOCATOR = (AppiumBy.XPATH, "//android.widget.TextView[@text='Views/Chronometer']")
+    CHRONOMETER_VALUE_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/chronometer")
+    CHRONOMETER_TIME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "0 seconds")
+    CHRONOMETER_START_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Start")
+    CHRONOMETER_STOP_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Stop")
+    CHRONOMETER_RESET_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Reset")
+    CHRONOMETER_SET_FORMAT_STRING_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Set format string")
+    CHRONOMETER_CLEAR_FORMAT_STRING_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Clear format string")
+
     DATE_WIDGETS_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Date Widgets")
 
     INLINE_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "2. Inline")
@@ -73,6 +91,38 @@ class ViewsLocators:
     ARNOLD_NAME_LOCATOR = (AppiumBy.XPATH, "//android.widget.TextView[@text='Arnold']")
     SAMPLE_MENU_LOCATOR = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().text("Sample menu")')
     SAMPLE_ACTION_LOCATOR = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().text("Sample action")')
+
+    CONTROLS_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Controls")
+
+    LIGHT_THEME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "1. Light Theme")
+    DARK_THEME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "2. Dark Theme")
+    HOLO_LIGHT_THEME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "3. Holo Light Theme")
+    HOLO_DARK_THEME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "4. Holo Dark Theme")
+    CUSTOM_THEME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "5. Custom Theme")
+    HOLO_OR_OLD_THEME_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "6. Holo or Old Theme")
+
+    CONTROLS_TITLE_CANDIDATE_LOCATORS = (
+        (AppiumBy.ID, "android:id/title"),
+        (AppiumBy.ID, "android:id/action_bar_title"),
+        (AppiumBy.XPATH, "//android.widget.TextView[starts-with(@text, 'Views/Controls/')]"))
+    CONTROLS_EDIT_TEXT_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/edit")
+    CONTROLS_CHECKBOX_1_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Checkbox 1")
+    CONTROLS_CHECKBOX_2_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Checkbox 2")
+    CONTROLS_RADIO_BUTTON_1_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "RadioButton 1")
+    CONTROLS_RADIO_BUTTON_2_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "RadioButton 2")
+    CONTROLS_STAR_LOCATOR = (AppiumBy.ACCESSIBILITY_ID, "Star")
+    CONTROLS_TOGGLE_1_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/toggle1")
+    CONTROLS_TOGGLE_2_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/toggle2")
+    CONTROLS_SPINNER_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/spinner1")
+    CONTROLS_SPINNER_SELECTED_TEXT_LOCATOR = (AppiumBy.ID, "android:id/text1")
+    CONTROLS_SPINNER_OPTIONS_CANDIDATE_LOCATORS = (
+        (AppiumBy.XPATH, "//android.widget.ListView[@resource-id='android:id/select_dialog_listview']/android.widget.CheckedTextView"),
+        (AppiumBy.XPATH, "//android.widget.ListView/android.widget.CheckedTextView"),
+        (AppiumBy.CLASS_NAME, "android.widget.CheckedTextView"))
+    CONTROLS_SAVE_BUTTON_LOCATOR = (AppiumBy.ID, "io.appium.android.apis:id/button")
+    CONTROLS_ERROR_DIALOG_LOCATOR = (AppiumBy.XPATH, "//*[@resource-id='android:id/alertTitle' or @resource-id='android:id/aerr_close']")
+
+
 
     
 
