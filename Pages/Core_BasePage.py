@@ -23,6 +23,18 @@ class CoreBasePage:
         self.logger = get_logger(self.__class__.__name__)
         self.logger.info("CoreBasePage initialized")
 
+    def _wait(self, timeout=None):
+
+        if timeout is None:
+            return self.wait
+
+        if not isinstance(timeout, (int, float)) or timeout <= 0:
+            raise ValueError(f"timeout must be a positive number, got {timeout!r}")
+
+        return WebDriverWait(
+            self.driver, timeout, ignored_exceptions=(StaleElementReferenceException,)
+        )
+
     #wait helper for fixed sleep (use sparingly)
     def sleep(self, seconds):
         self.logger.info(f"Sleeping for {seconds} seconds")
@@ -92,23 +104,31 @@ class CoreBasePage:
 
     # Element State Checks
     # Methods for verifying presence, visibility, enabled state, and selection state of elements.
-    def is_element_present(self, locator):
+    def is_element_present(self, locator, timeout=None):
         self.logger.info(f"Checking if element is present: {locator}")
 
         try:
-            self.wait.until(EC.presence_of_element_located(locator))
+            self._wait(timeout).until(EC.presence_of_element_located(locator))
             return True
         except (TimeoutException, NoSuchElementException):
             return False
 
-    def is_element_visible(self, locator):
+    def is_element_visible(self, locator, timeout=None):
         self.logger.info(f"Checking if element is visible: {locator}")
 
         try:
-            self.wait.until(EC.visibility_of_element_located(locator))
+            self._wait(timeout).until(EC.visibility_of_element_located(locator))
             return True
         except (TimeoutException, NoSuchElementException):
             return False
+
+    def resolve_locator(self, candidates, timeout=2):
+        
+        for locator in candidates:
+            if self.is_element_visible(locator, timeout=timeout):
+                return locator
+
+        return None
 
     def is_element_absent(self, locator):
         self.logger.info(f"Checking if element is absent: {locator}")
